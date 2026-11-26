@@ -7,7 +7,7 @@ While the core engine of Pili Client is distributed as closed-source freeware, t
 - 🐛 Reporting bugs and edge cases.
 - 💡 Proposing new features and workflow enhancements.
 - 🌐 Improving and adding translations (i18n).
-- 📚 Refining documentation, usage guides, and examples.
+- 📚 Refining documentation, usage guides, and examples (see [Documentation](https://docs.piliclient.com/) and [Official Website](https://piliclient.com/)).
 
 ---
 

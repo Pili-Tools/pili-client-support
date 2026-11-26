@@ -17,9 +17,11 @@
   </p>
 
   <p>
+    <a href="https://piliclient.com/"><img src="https://img.shields.io/badge/Website-piliclient.com-informational?logo=googlechrome&logoColor=white" alt="Website" /></a>
+    <a href="https://docs.piliclient.com/"><img src="https://img.shields.io/badge/Docs-docs.piliclient.com-blue?logo=gitbook&logoColor=white" alt="Documentation" /></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=PiliClient.pili-client"><img src="https://img.shields.io/badge/VS%20Marketplace-Pili%20Client-blue?logo=visual-studio-code" alt="Visual Studio Marketplace" /></a>
     <a href="https://open-vsx.org/extension/PiliClient/pili-client"><img src="https://img.shields.io/badge/Open%20VSX-Pili%20Client-purple?logo=eclipseide" alt="Open VSX" /></a>
-    <a href="https://github.com/Pili-Tools/pili-client-support/releases"><img src="https://img.shields.io/badge/Release-v0.1.2-green" alt="Latest Release" /></a>
+    <a href="https://github.com/Pili-Tools/pili-client-support/releases"><img src="https://img.shields.io/badge/Release-v1.0.0-green" alt="Latest Release" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-Freeware-informational" alt="License" /></a>
   </p>
 </div>
@@ -30,21 +32,28 @@
 
 **Pili Client** is a lightweight, modern, and developer-friendly REST API client seamlessly embedded into **VS Code**, **Cursor**, **VSCodium**, **Windsurf**, and **Eclipse Theia**.
 
-Unlike traditional API clients that store your requests in proprietary cloud accounts, Pili Client keeps all collections, environments, cookies, and tests securely stored on your local machine in your editor's global extension storage. This keeps your data completely independent of whatever folder, workspace, or project you have open in your editor, prevents repository clutter, and ensures zero cloud leak.
+Unlike traditional API clients that store your requests in proprietary cloud accounts, Pili Client gives you a versatile hybrid architecture combining **global personal storage** and **Git-friendly workspace storage (`.pili-client/`)** directly on your local machine. This guarantees 100% data privacy, strict secret isolation, seamless team collaboration via Git, and zero cloud leaks.
+
+<div align="center">
+  <img src="assets/images/pili-client-home.png" alt="Pili Client Interface" width="100%" />
+</div>
 
 ---
 
 ## ✨ Key Features
 
-* 🚀 **Workspace-Independent & Git-Clean:** Collections, requests, and environments are saved in your editor's local global storage. Open any project, switch branches, or use an empty window—your API requests are always accessible without cluttering your code repositories.
-* 🔒 **Zero Cloud Leak & Secret Isolation:** 100% offline and privacy-first. Your sensitive API tokens, passwords, and private keys reside safely on your machine without external cloud sync or vendor lock-in.
-* ⚡ **High-Performance Svelte UI:** Near-instant boot time, fluid reactivity, and minimal memory footprint inside your editor.
-* 🌐 **No CORS Limitations:** HTTP/HTTPS requests run through the extension host process in native Node.js.
-* 🔄 **Live Storage Sync:** Automatic filesystem watcher detects external changes and instantly updates the collection tree.
-* 🧪 **Automated Collection Runner:** Run request sequences, execute data-driven tests with CSV/JSON files, assert status/headers/body, and export test reports (HTML, JUnit).
-* 🍪 **Cookie & Certificate Manager:** Dedicated management for session cookies and client mTLS certificates (PFX, PEM, CRT, KEY).
-* 💻 **Code & Type Generator:** Generate client code snippets (cURL, Fetch, Python, PHP, Axios, etc.) and auto-generate TypeScript interfaces from JSON response payloads.
-* 🌍 **Native Multilingual Support:** Available in English, Spanish, German, French, Portuguese, and Simplified Chinese.
+* 🚀 **Hybrid Storage & Git-Friendly:** Save collections and environments globally for personal use or directly inside your workspace repository (`.pili-client/`) to version control with your team via Git. Clean diffs with zero volatile timestamp pollution (*Diff Hygiene*).
+* 🔒 **Zero Cloud Leak & Secret Isolation:** 100% offline and privacy-first. Sensitive tokens, credentials, and API keys are stored locally (`.secrets.json` or OS Keychain) without external cloud sync or vendor lock-in.
+* 📜 **Advanced Scripting Engine (`pi.*` & `pm.*`):** Full pre-request and post-response test scripting in modern JavaScript (`async/await`) inside an isolated, secure VM sandbox. 100% compatible with Postman scripts (`pm.*` alias) and crypto utilities (`CryptoJS`).
+* 🔄 **Frictionless Interoperability & Migration:** Instant cURL import/export (`Cmd+U`), full Postman collection import/export (v2.1 with scripts), Thunder Client compatibility, and OpenAPI 3.0 / Swagger export.
+* 🧪 **Automated Collection Runner:** Run sequential request suites, data-driven tests with CSV/JSON files, visual assertions, and export standalone HTML reports or CI/CD-ready JUnit XML.
+* 🎯 **Visual Assertion Builder:** Easily validate HTTP status codes, response times, headers, body content, and nested JSONPath values (`data.user.id`) without writing code.
+* 🔐 **Comprehensive Auth & JWT Inspector:** Inherited auth, Bearer Token, Basic Auth, API Key, and complete OAuth 2.0 (Auth Code, Client Credentials, Password, Implicit). Includes a real-time visual JWT inspector (expiration, claims, algorithm).
+* 🍪 **Cookie Jar & SSL/mTLS Certificates:** Persistent RFC 6265 cookie jar and dedicated manager for client mTLS certificates (PFX, PEM, CRT, KEY) with domain matching.
+* 💻 **Code & Type Generator:** Instant request snippets for 25+ languages/libraries (Fetch, Axios, Python Requests/HTTPX, cURL, Go, Rust, PHP, etc.) and auto-generated strongly-typed models (TypeScript, Python Pydantic, C#, Go, Rust, Java, Dart, Swift).
+* ⚡ **High-Performance Svelte 4 UI & Undici Engine:** Near-instant boot time, fluid reactivity, minimal memory footprint (~30MB), and native Node.js HTTP execution with zero CORS restrictions.
+* 🔄 **Live Filesystem Sync:** Automatic filesystem watcher detects external changes and Git branch switches, instantly refreshing collections and environments.
+* 🌍 **Native Multilingual Support:** Available in 6 languages: English, Spanish, German, French, Portuguese, and Simplified Chinese.
 
 ---
 
@@ -64,7 +73,7 @@ Unlike traditional API clients that store your requests in proprietary cloud acc
 1. Download the latest `.vsix` from [Releases](https://github.com/Pili-Tools/pili-client-support/releases).
 2. Run in terminal:
    ```bash
-   code --install-extension pili-client-0.1.2.vsix
+   code --install-extension pili-client-1.0.0.vsix
    ```
    *(Or drag the `.vsix` file into your editor's Extensions view).*
 
@@ -84,21 +93,23 @@ Unlike traditional API clients that store your requests in proprietary cloud acc
 
 ## 📁 File & Data Storage Locations
 
-By default, Pili Client stores your collections, requests, environments, cookies, and certificates in the official VS Code global storage directory:
+Pili Client supports a hybrid storage model:
 
-* **Windows:** `%APPDATA%\Code\User\globalStorage\PiliClient.pili-client`
-* **macOS:** `~/Library/Application Support/Code/User/globalStorage/PiliClient.pili-client`
-* **Linux:** `~/.config/Code/User/globalStorage/PiliClient.pili-client`
-* **VS Code Server (Linux / Remote):** `~/.vscode-server/data/User/globalStorage/PiliClient.pili-client`
+1. **Workspace Storage (Git-Friendly):** Stored inside `.pili-client/` at the root of your project or repository. Ideal for sharing collections, folders, and environments with your team via Git.
+2. **Global Storage (Personal):** Stored in your editor's global extension storage directory for private requests independent of any project:
+   * **Windows:** `%APPDATA%\Code\User\globalStorage\PiliClient.pili-client`
+   * **macOS:** `~/Library/Application Support/Code/User/globalStorage/PiliClient.pili-client`
+   * **Linux:** `~/.config/Code/User/globalStorage/PiliClient.pili-client`
+   * **VS Code Server (Linux / Remote):** `~/.vscode-server/data/User/globalStorage/PiliClient.pili-client`
 
 > **Note:** If you are using editor forks such as **Cursor**, **VSCodium**, or **Windsurf**, the path automatically replaces `Code` with `Cursor`, `VSCodium`, etc.
 
 ### Internal Folder Structure
 
 ```text
-PiliClient.pili-client/
+.pili-client/ or PiliClient.pili-client/
 ├── environments/         # Shared environments (global.env.json, .env, JSON)
-├── .secrets.json         # Sensitive values and local tokens (never exposed)
+├── .secrets.json         # Sensitive values and local tokens (isolated in .gitignore)
 ├── .cookies.json         # Persistent Cookie Jar
 ├── .certificates.json    # SSL/mTLS certificates configuration
 └── [Collection_Name]/    # Your collections and folders
@@ -111,13 +122,13 @@ PiliClient.pili-client/
 
 ## 🔮 Upcoming Features & Roadmap
 
-We are continuously evolving **Pili Client** to be the fastest, cleanest, and most privacy-focused API client for your editor. Here is what we are working on next:
+We are continuously evolving **Pili Client** to be the fastest, cleanest, and most privacy-focused API client for your editor. Here is our official roadmap:
 
-* 🟡 **Pre-Request & Test Scripting Engine (`pi.*` & `pm.*`):** Secure, isolated execution of modern JavaScript (`async/await`), test assertions, and 100% compatibility with existing Postman scripts.
-* 🔵 **Frictionless Importer & Exporter:** Import and export Postman collections (v2.1) preserving test scripts, plus OpenAPI / Swagger specification support.
-* 🔵 **GraphQL Support:** Interactive query/mutation builder, variables editor, and schema introspection.
-* 🔵 **Realtime Protocols (WebSocket & SSE):** Stream and inspect live messages directly within the extension.
-* 💡 **API Documentation Generator:** One-click collection export to clean Markdown or interactive HTML docs for your team.
+* 🚀 **Native GraphQL Client:** Interactive query and mutation builder, schema introspection, variables editor, and schema documentation explorer.
+* ⚡ **Realtime Protocols (WebSocket & SSE):** Live streaming inspection, interactive `ws://` & `wss://` connections with frame history, and HTTP Server-Sent Events (`text/event-stream`).
+* 🤖 **Pili CLI for CI/CD Pipelines:** Headless CLI runner (`pili run`) with JUnit/HTML reporters and exit codes for GitHub Actions, GitLab CI, Jenkins, and Docker containers.
+* 📖 **API Documentation Generator:** One-click collection export to clean Markdown (compatible with VitePress, Docusaurus, Mintlify) or standalone interactive HTML documentation sites.
+* 🎭 **Built-in Local Mock Server:** Embedded lightweight local HTTP mock server with configurable ports, simulated responses, and customizable network latency delays for offline frontend/QA development.
 
 > 💬 **Want us to prioritize one of these features or have a suggestion?**  
 > Let us know by opening a [Feature Request](https://github.com/Pili-Tools/pili-client-support/issues/new?template=feature_request.md)!
@@ -128,6 +139,8 @@ We are continuously evolving **Pili Client** to be the fastest, cleanest, and mo
 
 This repository (`Pili-Tools/pili-client-support`) is the official public hub for user support, feedback, and issue tracking.
 
+* 🌐 **Official Website:** [piliclient.com](https://piliclient.com/)
+* 📖 **Documentation:** [docs.piliclient.com](https://docs.piliclient.com/)
 * 🐛 **Report a Bug:** Found an issue? [Open a Bug Report](https://github.com/Pili-Tools/pili-client-support/issues/new?template=bug_report.md).
 * 💡 **Feature Requests:** Have an idea to improve Pili Client? [Submit a Feature Request](https://github.com/Pili-Tools/pili-client-support/issues/new?template=feature_request.md).
 * 📢 **Announcements & Releases:** Watch this repository to stay informed about new releases and updates.

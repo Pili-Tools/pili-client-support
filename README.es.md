@@ -17,9 +17,11 @@
   </p>
 
   <p>
+    <a href="https://piliclient.com/"><img src="https://img.shields.io/badge/Sitio%20Web-piliclient.com-informational?logo=googlechrome&logoColor=white" alt="Sitio Web" /></a>
+    <a href="https://docs.piliclient.com/"><img src="https://img.shields.io/badge/Docs-docs.piliclient.com-blue?logo=gitbook&logoColor=white" alt="Documentación" /></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=PiliClient.pili-client"><img src="https://img.shields.io/badge/VS%20Marketplace-Pili%20Client-blue?logo=visual-studio-code" alt="Visual Studio Marketplace" /></a>
     <a href="https://open-vsx.org/extension/PiliClient/pili-client"><img src="https://img.shields.io/badge/Open%20VSX-Pili%20Client-purple?logo=eclipseide" alt="Open VSX" /></a>
-    <a href="https://github.com/Pili-Tools/pili-client-support/releases"><img src="https://img.shields.io/badge/Release-v0.1.2-green" alt="Última versión" /></a>
+    <a href="https://github.com/Pili-Tools/pili-client-support/releases"><img src="https://img.shields.io/badge/Release-v1.0.0-green" alt="Última versión" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-Freeware-informational" alt="Licencia" /></a>
   </p>
 </div>
@@ -30,21 +32,28 @@
 
 **Pili Client** es un cliente de APIs REST ligero, moderno y pensado para desarrolladores, integrado directamente en **VS Code**, **Cursor**, **VSCodium**, **Windsurf** y **Eclipse Theia**.
 
-A diferencia de los clientes de APIs tradicionales que almacenan tus peticiones en cuentas propietarias en la nube, Pili Client guarda todas las colecciones, entornos, cookies y pruebas de forma segura en el almacenamiento global de tu editor en tu propia máquina. Esto mantiene tus datos totalmente independientes del proyecto, carpeta o espacio de trabajo que tengas abierto, evita ensuciar tus repositorios Git y garantiza cero fugas a la nube.
+A diferencia de los clientes de APIs tradicionales que almacenan tus peticiones en cuentas propietarias en la nube, Pili Client te ofrece una versátil arquitectura híbrida que combina **almacenamiento personal global** y **almacenamiento local en tu workspace versionable en Git (`.pili-client/`)** en tu propia máquina. Esto garantiza 100% privacidad de datos, estricto aislamiento de secretos, colaboración en equipo fluida vía Git y cero fugas a la nube.
+
+<div align="center">
+  <img src="assets/images/pili-client-home.png" alt="Interfaz de Pili Client" width="100%" />
+</div>
 
 ---
 
 ## ✨ Características Principales
 
-* 🚀 **Independiente del Espacio de Trabajo y Repositorio Limpio:** Las peticiones, colecciones y entornos se guardan en el almacenamiento global local de tu editor. Abre cualquier proyecto, cambia de ramas o trabaja en una ventana vacía: tus datos siempre estarán disponibles sin alterar tus repositorios.
-* 🔒 **Cero fugas a la nube y privacidad total:** 100% local y fuera de línea. Tus tokens sensibles, contraseñas y claves privadas residen de forma segura en tu equipo, sin sincronización externa ni ataduras de proveedores.
-* ⚡ **Interfaz fluida en Svelte:** Arranque casi instantáneo, reactividad total y mínimo consumo de memoria en tu editor.
-* 🌐 **Sin restricciones de CORS:** Las peticiones HTTP/HTTPS se ejecutan en el proceso nativo de Node.js del Extension Host.
-* 🔄 **Sincronización en vivo del almacenamiento:** Observador de sistema de archivos que detecta cambios externos y actualiza el árbol automáticamente.
-* 🧪 **Collection Runner automatizado:** Ejecuta secuencias de peticiones, pruebas basadas en datos con archivos CSV/JSON, aserciones automáticas y reportes en HTML o JUnit.
-* 🍪 **Gestor de Cookies y Certificados:** Panel dedicado para la gestión de cookies de sesión y certificados de cliente mTLS (PFX, PEM, CRT, KEY).
-* 💻 **Generador de Código y Tipos:** Genera snippets en múltiples lenguajes (cURL, Fetch, Python, PHP, Axios, etc.) e interfaces de TypeScript automáticas a partir de las respuestas JSON.
-* 🌍 **Soporte Multilingüe Nativo:** Disponible en Español, Inglés, Alemán, Francés, Portugués y Chino Simplificado.
+* 🚀 **Almacenamiento Híbrido y Git-Friendly:** Guarda tus colecciones y entornos de forma global para uso personal o directamente en tu repositorio (`.pili-client/`) para versionar en equipo mediante Git. Cero contaminación de marcas de tiempo volátiles en tus commits (*Diff Hygiene*).
+* 🔒 **Cero fugas a la nube y aislamiento de secretos:** 100% local y fuera de línea. Las credenciales sensibles, tokens y claves API se aíslan localmente (`.secrets.json` o en el llavero seguro del sistema operativo) sin sincronizaciones externas ni dependencias de cuentas en la nube.
+* 📜 **Motor Avanzado de Scripts (`pi.*` & `pm.*`):** Automatización completa antes del envío (Pre-Request) y validación posterior (Tests) en JavaScript moderno (`async/await`) dentro de un entorno seguro y aislado (Node.js VM). 100% compatible con scripts de Postman (`alias pm.*`) y utilidades criptográficas (`CryptoJS`).
+* 🔄 **Interoperabilidad y Migración sin Fricción:** Importación y exportación instantánea de cURL (`Cmd+U`), importación/exportación de colecciones Postman (v2.1 conservando scripts), compatibilidad con Thunder Client y exportación a especificación OpenAPI 3.0 / Swagger.
+* 🧪 **Collection Runner Automatizado:** Ejecuta baterías de peticiones en secuencia, realiza pruebas basadas en datos (Data-Driven Testing) con archivos CSV o JSON, evalúa aserciones visuales y exporta reportes interactivos en HTML o JUnit XML para integración continua.
+* 🎯 **Constructor Visual de Aserciones:** Valida códigos de estado HTTP, tiempos de respuesta, cabeceras, cuerpo de respuesta y valores específicos vía JSONPath (`data.user.id`) con operadores visuales sin necesidad de programar.
+* 🔐 **Autenticación Integral e Inspector Visual de JWT:** Soporte para autenticación heredada, Bearer Token, Basic Auth, API Key y OAuth 2.0 completo (Authorization Code, Client Credentials, Password, Implicit). Incluye inspector visual de JWT en tiempo real con decodificación de cabeceras, payload, validación de caducidad y claims.
+* 🍪 **Cookie Jar Persistente y Certificados SSL/mTLS:** Gestión transparente de cookies de sesión RFC 6265 y administrador dedicado para certificados de cliente mTLS (PFX, PEM, CRT, KEY) con asociación por máscara de dominio.
+* 💻 **Generador de Código y Tipos Fuertes:** Exporta peticiones a snippets de código en más de 25 combinaciones de lenguajes y librerías (Fetch, Axios, Python Requests/HTTPX, cURL, Go, Rust, PHP, etc.) y genera modelos e interfaces fuertemente tipadas (TypeScript, Python Pydantic, C#, Go, Rust, Java, Dart, Swift).
+* ⚡ **Interfaz de Alto Rendimiento en Svelte 4 y Motor Undici:** Arranque casi instantáneo, reactividad total, consumo ultrabajo de memoria (~30MB frente a más de 500MB en clientes basados en Electron) y ejecución HTTP nativa en Node.js sin bloqueos de CORS.
+* 🔄 **Sincronización en Vivo del Sistema de Archivos:** Observador automático que detecta cambios externos y alternancias de ramas en Git, actualizando el árbol de colecciones y entornos en tiempo real.
+* 🌍 **Soporte Multilingüe Nativo (i18n):** Traducido al 100% a 6 idiomas: Español, Inglés, Alemán, Francés, Portugués y Chino Simplificado.
 
 ---
 
@@ -64,7 +73,7 @@ A diferencia de los clientes de APIs tradicionales que almacenan tus peticiones 
 1. Descarga el paquete `.vsix` más reciente desde [Releases](https://github.com/Pili-Tools/pili-client-support/releases).
 2. Ejecuta en tu terminal:
    ```bash
-   code --install-extension pili-client-0.1.2.vsix
+   code --install-extension pili-client-1.0.0.vsix
    ```
    *(O arrastra el archivo `.vsix` hacia la vista de Extensiones de tu editor).*
 
@@ -84,21 +93,23 @@ A diferencia de los clientes de APIs tradicionales que almacenan tus peticiones 
 
 ## 📁 Ubicación de Archivos y Almacenamiento
 
-Por defecto, Pili Client almacena todas tus colecciones, peticiones, entornos, cookies y certificados en el directorio oficial de almacenamiento global de extensiones de VS Code:
+Pili Client admite un modelo de almacenamiento híbrido:
 
-* **Windows:** `%APPDATA%\Code\User\globalStorage\PiliClient.pili-client`
-* **macOS:** `~/Library/Application Support/Code/User/globalStorage/PiliClient.pili-client`
-* **Linux:** `~/.config/Code/User/globalStorage/PiliClient.pili-client`
-* **VS Code Server (Linux / Remoto):** `~/.vscode-server/data/User/globalStorage/PiliClient.pili-client`
+1. **Almacenamiento de Workspace (Git-Friendly):** Guardado en la carpeta `.pili-client/` en la raíz de tu proyecto o repositorio. Ideal para versionar y compartir colecciones, peticiones y entornos con tu equipo mediante Git.
+2. **Almacenamiento Global (Personal):** Almacenado en el directorio oficial de almacenamiento global de extensiones de VS Code para pruebas privadas e independientes:
+   * **Windows:** `%APPDATA%\Code\User\globalStorage\PiliClient.pili-client`
+   * **macOS:** `~/Library/Application Support/Code/User/globalStorage/PiliClient.pili-client`
+   * **Linux:** `~/.config/Code/User/globalStorage/PiliClient.pili-client`
+   * **VS Code Server (Linux / Remoto):** `~/.vscode-server/data/User/globalStorage/PiliClient.pili-client`
 
 > **Nota:** Si utilizas forks como **Cursor**, **VSCodium** o **Windsurf**, la ruta reemplaza automáticamente `Code` por `Cursor`, `VSCodium`, etc.
 
 ### Estructura Interna de Carpetas
 
 ```text
-PiliClient.pili-client/
+.pili-client/ o PiliClient.pili-client/
 ├── environments/         # Entornos compartidos (global.env.json, .env, JSON)
-├── .secrets.json         # Valores sensibles y tokens locales (nunca expuestos)
+├── .secrets.json         # Valores sensibles y tokens locales (aislados en .gitignore)
 ├── .cookies.json         # Gestor persistente de Cookies (Cookie Jar)
 ├── .certificates.json    # Configuración de certificados SSL/mTLS
 └── [Nombre_Colección]/   # Tus colecciones y subcarpetas
@@ -111,13 +122,13 @@ PiliClient.pili-client/
 
 ## 🔮 Próximas Novedades y Roadmap
 
-Trabajamos de forma constante para que **Pili Client** sea el cliente API más rápido, limpio y privado para tu editor. Estas son las características en las que nos enfocamos próximamente:
+Trabajamos de forma constante para que **Pili Client** sea el cliente API más rápido, limpio y privado para tu editor. Esta es nuestra hoja de ruta oficial:
 
-* 🟡 **Motor de Scripts Pre-Request y Tests (`pi.*` & `pm.*`):** Ejecución segura de JavaScript moderno (`async/await`) en entorno aislado, aserciones y compatibilidad 100% con scripts existentes de Postman.
-* 🔵 **Importador y Exportador sin Fricción:** Importación y exportación de colecciones Postman (v2.1) conservando scripts de test, además de soporte para especificaciones OpenAPI / Swagger.
-* 🔵 **Soporte para GraphQL:** Constructor interactivo de queries/mutations, editor de variables e introspección de schemas.
-* 🔵 **Protocolos en Tiempo Real (WebSocket & SSE):** Envío y recepción de mensajes en streaming directamente desde la extensión.
-* 💡 **Generador de Documentación:** Exportación rápida de colecciones a páginas Markdown o HTML interactivas para tu equipo.
+* 🚀 **Soporte Nativo para GraphQL:** Constructor interactivo de queries y mutations, introspección automática de esquemas, editor de variables y explorador de documentación integrada.
+* ⚡ **Protocolos en Tiempo Real (WebSocket & SSE):** Inspección de streaming en vivo, conexiones interactivas `ws://` y `wss://` con historial de frames y eventos HTTP Server-Sent Events (`text/event-stream`).
+* 🤖 **Pili CLI para Pipelines de CI/CD:** Ejecutor por línea de comandos sin interfaz gráfica (`pili run`) con reportes JUnit/HTML y códigos de salida para GitHub Actions, GitLab CI, Jenkins y contenedores Docker.
+* 📖 **Generador de Documentación de APIs:** Exportación a 1 clic de colecciones a Markdown limpio (compatible con VitePress, Docusaurus, Mintlify) o a páginas web HTML interactivas autónomas.
+* 🎭 **Servidor de Mocks Local Integrado:** Servidor HTTP local ligero embebido con puerto configurable, respuestas simuladas y latencia de red ajustable para desarrollo frontend/QA offline.
 
 > 💬 **¿Quieres que prioricemos alguna de estas funciones o tienes una sugerencia?**  
 > ¡Cuéntanos abriendo una [Solicitud de Funcionalidad](https://github.com/Pili-Tools/pili-client-support/issues/new?template=feature_request.md)!
@@ -128,6 +139,8 @@ Trabajamos de forma constante para que **Pili Client** sea el cliente API más r
 
 Este repositorio (`Pili-Tools/pili-client-support`) es el canal oficial para soporte al usuario, feedback y seguimiento de problemas.
 
+* 🌐 **Sitio Web Oficial:** [piliclient.com](https://piliclient.com/)
+* 📖 **Documentación:** [docs.piliclient.com](https://docs.piliclient.com/)
 * 🐛 **Reportar un Error:** ¿Encontraste un problema? [Abre un Reporte de Error](https://github.com/Pili-Tools/pili-client-support/issues/new?template=bug_report.md).
 * 💡 **Solicitar Funcionalidades:** ¿Tienes una sugerencia de mejora? [Envía una Solicitud](https://github.com/Pili-Tools/pili-client-support/issues/new?template=feature_request.md).
 * 📢 **Novedades y Versiones:** Sigue este repositorio para recibir notificaciones sobre nuevas versiones y actualizaciones.
