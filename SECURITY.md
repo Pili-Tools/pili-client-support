@@ -6,7 +6,7 @@ Security and user privacy are core tenets of Pili Client. If you discover a secu
 
 Please **do not** open public GitHub issues for security vulnerabilities.
 
-Instead, please send an email with the subject `[SECURITY VULNERABILITY] Pili Client` to our security contact or use GitHub's private vulnerability reporting feature on this repository.
+Instead, please send an email with the subject `[SECURITY VULNERABILITY] Pili Client` to **security@piliclient.com** or open a [private security advisory on GitHub](https://github.com/Pili-Tools/pili-client-support/security/advisories/new).
 
 ### What to include in your report:
 - Type of vulnerability.
